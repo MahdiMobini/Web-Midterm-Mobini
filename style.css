@@ -1,0 +1,321 @@
+/* Reset default browser spacing and include padding in width. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page is RTL Persian text. overflow-x is hidden so phones have no horizontal scroll. */
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  background: #eef4fb;
+  color: #1d2a3a;
+  min-height: 100vh;
+}
+
+/* Top bar with the title and the extra C/F button. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #1f6fbf;
+  color: #fff;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Extra: Celsius / Fahrenheit switch. */
+.unit-btn {
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.unit-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Center the four page sections and keep a readable width. */
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* Search form at the top of the page. */
+.search-form {
+  width: 100%;
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #c5d3e4;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.search-row button {
+  background: #1f6fbf;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* Disabled while a request is running so the user cannot send two searches. */
+.search-row button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Extra: last 5 viewed cities under the form. */
+.recent {
+  margin-top: 14px;
+}
+
+.recent p {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #4a5b70;
+}
+
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recent-list button,
+.results button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.recent-list button {
+  background: #fff;
+  border: 1px solid #c5d3e4;
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Message area on the page. Do not use alert(). */
+.message {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e7f0fb;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: #8a1f1f;
+}
+
+.message.warn {
+  background: #fff4d6;
+  color: #6b5200;
+}
+
+/* List of matching cities when search returns more than one place. */
+.results {
+  margin-top: 16px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.results ul {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.results li + li {
+  margin-top: 6px;
+}
+
+.results button {
+  width: 100%;
+  text-align: right;
+  background: #f4f8fc;
+  border: 1px solid #d7e3f0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Big current-weather card. Day/night colors are only in CSS, not in JS. */
+.current {
+  position: relative;
+  overflow: hidden;
+  margin-top: 18px;
+  border-radius: 16px;
+  color: #fff;
+  min-height: 220px;
+}
+
+/* JS only adds or removes this class when is_day is 1. */
+.current.day {
+  background: linear-gradient(160deg, #4aa3d8 0%, #7ec8e8 45%, #f4d37a 100%);
+}
+
+/* JS only adds or removes this class when is_day is 0. */
+.current.night {
+  background: linear-gradient(160deg, #182447 0%, #2d3d72 55%, #5a3d7a 100%);
+}
+
+/* Simple sun/moon circle. Its look changes with the day/night class above. */
+.sky-art {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+}
+
+.current.day .sky-art {
+  background: radial-gradient(circle at 30% 30%, #fff6c8, #ffd15a 55%, #f0a202);
+  box-shadow: 0 0 24px rgba(255, 220, 80, 0.7);
+}
+
+.current.night .sky-art {
+  background: radial-gradient(circle at 35% 30%, #f4f1de, #d9d3b0 45%, #9aa0b8);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.current-body {
+  position: relative;
+  padding: 22px 20px;
+}
+
+/* Extra: label used when we show old cached data after a network error. */
+.stale-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+}
+
+/* Keep the hidden attribute working even with display: inline-block above. */
+.stale-badge[hidden] {
+  display: none;
+}
+
+.weather-icon {
+  font-size: 42px;
+  margin: 8px 0 4px;
+}
+
+.weather-text {
+  font-size: 16px;
+}
+
+.temp-now {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 8px 0 12px;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 14px;
+}
+
+/* Keep km/h next to the number instead of flipping in RTL. */
+.ltr-num {
+  unicode-bidi: isolate;
+}
+
+/* Seven small forecast cards under the main card. */
+.forecast-box {
+  margin-top: 20px;
+}
+
+.forecast-box h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+/* Wide screens: all 7 days in one row. */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(20, 40, 70, 0.08);
+}
+
+.day-card .name {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.day-card .icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.day-card .temps,
+.day-card .rain {
+  font-size: 13px;
+  color: #3d4d61;
+}
+
+/* Screens under 600px: stack the 7 cards and keep the search row vertical. */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+}

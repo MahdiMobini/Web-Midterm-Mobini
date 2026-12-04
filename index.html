@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>هوای شهر من</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>هوای شهر من</h1>
+      <button type="button" id="unit-btn" class="unit-btn">نمایش به فارنهایت</button>
+    </header>
+
+    <main class="main">
+      <form id="search-form" class="search-form">
+        <label for="city-input">نام شهر را به فارسی یا انگلیسی بنویسید.</label>
+        <div class="search-row">
+          <input
+            id="city-input"
+            type="text"
+            name="city"
+            autocomplete="off"
+            placeholder="مثلاً تبریز یا Tabriz"
+          />
+          <button type="submit" id="search-btn">جستجو</button>
+        </div>
+      </form>
+
+      <section id="recent" class="recent" hidden>
+        <p>شهرهای اخیر:</p>
+        <div id="recent-list" class="recent-list"></div>
+      </section>
+
+      <p id="message" class="message" hidden></p>
+
+      <section id="results" class="results" hidden>
+        <p>چند شهر با این نام پیدا شد. یکی را انتخاب کنید:</p>
+        <ul id="results-list"></ul>
+      </section>
+
+      <section id="current" class="current" hidden>
+        <div class="sky-art"></div>
+        <div class="current-body">
+          <p id="stale-badge" class="stale-badge" hidden>دادهٔ قدیمی</p>
+          <h2 id="city-name"></h2>
+          <div id="weather-icon" class="weather-icon"></div>
+          <p id="weather-text" class="weather-text"></p>
+          <p id="temp-now" class="temp-now"></p>
+          <div class="details">
+            <p>دمای احساسی: <span id="feels-like"></span></p>
+            <p>رطوبت: <span id="humidity"></span></p>
+            <p>سرعت باد: <span id="wind" class="ltr-num" dir="ltr"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="forecast-box" class="forecast-box" hidden>
+        <h3>پیش‌بینی ۷ روز آینده</h3>
+        <div id="forecast" class="forecast"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
